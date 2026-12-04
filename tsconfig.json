@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2019",
-    "moduleResolution": "node",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "allowJs": false,
     "noImplicitAny": true,
     "noImplicitReturns": true,
@@ -10,7 +11,8 @@
     "strictNullChecks": true,
     "outDir": "dist/",
     "declaration": false,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "skipLibCheck": true
   },
   "include": ["src/*.ts"],
   "exclude": ["node_modules"]

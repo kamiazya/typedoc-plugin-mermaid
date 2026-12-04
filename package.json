@@ -55,7 +55,7 @@
     "html-escaper": "^3.0.3"
   },
   "peerDependencies": {
-    "typedoc": ">=0.23.0 || 0.24.x || 0.25.x || 0.26.x"
+    "typedoc": ">=0.23.0 || 0.24.x || 0.25.x || 0.26.x || 0.27.x || 0.28.x"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -63,8 +63,8 @@
     "@changesets/cli": "^2.27.5",
     "@types/html-escaper": "^3.0.4",
     "@types/node": "^24.19.4",
-    "typedoc": "^0.26.3",
-    "typescript": "^5.4.5",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }

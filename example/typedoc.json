@@ -1,5 +1,5 @@
 {
   "entryPoints": ["./src/index.ts"],
-  "plugin": ["./node_modules/typedoc-plugin-mermaid"],
+  "plugin": ["./node_modules/typedoc-plugin-mermaid/dist/typedoc-plugin-mermaid.mjs"],
   "out": "docs"
 }

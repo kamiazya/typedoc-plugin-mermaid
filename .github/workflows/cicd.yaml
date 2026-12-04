@@ -110,6 +110,7 @@ jobs:
         run: |
           pnpm add -D typedoc@${{ matrix.typedoc-version }}
           pnpm doc
+          pnpm run check
 
   release:
     name: Release

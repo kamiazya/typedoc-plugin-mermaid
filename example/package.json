@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "doc": "typedoc"
+    "doc": "typedoc",
+    "check": "node check.mjs"
   },
   "devDependencies": {
     "typedoc": "^0.28.20",

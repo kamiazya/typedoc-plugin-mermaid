@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [16.x, 18.x, 20.x, 22.x]
+        node-version: [22.x, 24.x, 26.x]
     permissions:
       contents: read
     steps:
@@ -77,6 +77,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup
         uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node-version }}
       - name: Test
         run: pnpm test
         env:

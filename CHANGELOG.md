@@ -1,5 +1,11 @@
 # typedoc-plugin-mermaid
 
+## 2.0.0
+
+### Major Changes
+
+- [#922](https://github.com/kamiazya/typedoc-plugin-mermaid/pull/922) [`fce5985`](https://github.com/kamiazya/typedoc-plugin-mermaid/commit/fce598570dd0846295fa89bf56c3634dfbd77bf3) Thanks [@kamiazya](https://github.com/kamiazya)! - Require Node.js 22 or later. Node.js 16, 18 and 20 have reached end of life; Node.js 22 is the oldest release line still supported. The plugin is also built with an updated toolchain; its behaviour is unchanged.
+
 ## 1.12.0
 
 ### Minor Changes

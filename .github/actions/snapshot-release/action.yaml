@@ -11,8 +11,9 @@ inputs:
     description: GitHub token
     required: true
   npm-token:
-    description: NPM token
-    required: true
+    description: "npm token. Leave empty to publish with npm trusted publishing (OIDC), which needs the id-token: write permission"
+    required: false
+    default: ''
 
 outputs:
   publish_result:
@@ -23,6 +24,7 @@ runs:
   using: composite
   steps:
   - name: Creating .npmrc
+    if: ${{ inputs.npm-token != '' }}
     run: |
       cat << EOF > "$HOME/.npmrc"
         //registry.npmjs.org/:_authToken=$NPM_TOKEN
@@ -34,11 +36,17 @@ runs:
     id: snapshot-release
     run: |
       pnpm exec changeset version --snapshot ${{ inputs.name }}
+      # Keep the publish output in the log too, so a failure shows its reason.
+      result=$(mktemp)
+      status=0
+      pnpm exec changeset publish --no-git-tag --tag ${{ inputs.tag }} 2>&1 | tee "$result" || status=$?
+      delimiter="EOF_$(openssl rand -hex 16)"
       {
-        echo 'publish_result<<EOF'
-        pnpm exec changeset publish --no-git-tag --tag ${{ inputs.tag }}
-        echo EOF
-      } >> $GITHUB_OUTPUT
+        echo "publish_result<<$delimiter"
+        cat "$result"
+        echo "$delimiter"
+      } >> "$GITHUB_OUTPUT"
+      exit "$status"
     env:
       GITHUB_TOKEN: ${{ inputs.github-token }}
     shell: bash

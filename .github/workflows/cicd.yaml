@@ -132,7 +132,7 @@ jobs:
     permissions:
       contents: write # Used to commit to "Version Packages" PR
       pull-requests: write # Used to create "Version Packages" PR
-      id-token: write # Used to publish to npm with provenance statements
+      id-token: write # Used to publish to npm with trusted publishing (OIDC) and provenance statements
       # Other permissions are defaulted to none
     steps:
       - name: Checkout
@@ -143,14 +143,6 @@ jobs:
         with:
           name: dist
           path: dist
-      # changesets/action v2 no longer writes the npm token to .npmrc
-      - name: Creating .npmrc
-        run: |
-          cat << EOF > "$HOME/.npmrc"
-            //registry.npmjs.org/:_authToken=$NPM_TOKEN
-          EOF
-        env:
-          NPM_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
@@ -192,4 +184,3 @@ jobs:
           tag: next
           name: next
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          npm-token: ${{ secrets.NODE_AUTH_TOKEN }}

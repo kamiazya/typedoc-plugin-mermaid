@@ -36,7 +36,7 @@ runs:
       pnpm exec changeset version --snapshot ${{ inputs.name }}
       {
         echo 'publish_result<<EOF'
-        pnpm exec changeset publish --no-git-tag --snapshot ${{ inputs.name }} --tag ${{ inputs.tag }}
+        pnpm exec changeset publish --no-git-tag --tag ${{ inputs.tag }}
         echo EOF
       } >> $GITHUB_OUTPUT
     env:

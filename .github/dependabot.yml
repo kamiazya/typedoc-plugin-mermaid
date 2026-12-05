@@ -4,7 +4,21 @@ updates:
   directory: "/"
   schedule:
     interval: "weekly"
+  # pnpm refuses versions published less than a day ago (minimumReleaseAge),
+  # so wait longer than that before proposing one.
+  cooldown:
+    default-days: 7
+  groups:
+    npm-minor-and-patch:
+      update-types:
+      - minor
+      - patch
 - package-ecosystem: 'github-actions'
   directory: '/'
   schedule:
     interval: 'weekly'
+  groups:
+    github-actions-minor-and-patch:
+      update-types:
+      - minor
+      - patch

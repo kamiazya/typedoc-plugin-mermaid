@@ -8,6 +8,12 @@ updates:
   # so wait longer than that before proposing one.
   cooldown:
     default-days: 7
+  ignore:
+  # The types follow the oldest supported Node.js (engines: >=22), so that
+  # an API missing from Node.js 22 does not type-check.
+  - dependency-name: "@types/node"
+    update-types:
+    - version-update:semver-major
   groups:
     npm-minor-and-patch:
       update-types:
